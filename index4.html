@@ -1,0 +1,1882 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Al-Kalam Interaktif - Media Evaluasi Maharah Kalam</title>
+    <link rel="icon" href="data:,">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts: Amiri & Inter -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .font-arabic {
+        font-family: "Amiri", serif;
+      }
+    </style>
+
+     <style>
+  /* Animasi Buyar / Zoom Halus Menghilang (Fade Out & Scale) */
+  @keyframes smoothZoomFade {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+      filter: blur(0px);
+    }
+    50% {
+      transform: scale(1.05); /* Sedikit zoom membesar dulu */
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1.15); /* Membesar lalu buyar transparan */
+      opacity: 0;
+      filter: blur(4px); /* Efek buyar / kabur halus */
+    }
+  }
+
+  .animate-zoom-fade-out {
+    animation: smoothZoomFade 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  </style>
+
+  </head>
+  <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+    <!-- HALAMAN COVER (LANDING SCREEN) -->
+    <div
+      id="cover-page"
+      class="min-h-screen bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white flex flex-col justify-between p-6 sm:p-10 relative overflow-hidden"
+    >
+      <!-- Ornamen Latar Belakang Halus -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Header Kecil di Atas Cover -->
+      <header class="relative z-10 flex justify-between items-center max-w-5xl mx-auto w-full">
+        <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase bg-white/10 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/15">
+          Media Pembelajaran Interaktif
+        </span>
+        <span class="text-xs text-emerald-200 hidden sm:inline">
+          Bahasa Arab • Maharah Kalam
+        </span>
+      </header>
+
+      <!-- Konten Utama Cover (Tengah) -->
+      <main class="relative z-10 max-w-3xl mx-auto text-center space-y-6 my-auto py-8">
+        <p class="font-arabic text-3xl sm:text-5xl text-amber-300 leading-relaxed drop-shadow-sm" dir="rtl">
+          تَعْلِيمُ مَهَارَةِ الْكَلَامِ التَّفَاعُلِيُّ
+        </p>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Media Pembelajaran <span class="text-amber-300">Maharah Kalam</span> Berbasis Digital
+        </h1>
+
+        <p class="text-sm sm:text-base text-emerald-100/90 max-w-xl mx-auto leading-relaxed">
+          Latih kemampuan berbicara bahasa Arab secara interaktif melalui naskah percakapan, simulasi dialog dua arah otomatis, kosakata pilihan, dan evaluasi pelafalan langsung.
+        </p>
+
+        <!-- 3 Kartu Keunggulan Singkat -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-left max-w-2xl mx-auto">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 p-3.5 rounded-2xl">
+            <span class="text-lg">📖</span>
+            <h3 class="font-bold text-xs sm:text-sm mt-1">Materi Hiwar</h3>
+            <p class="text-[11px] text-emerald-100/80 mt-0.5">Teks dialog lengkap dengan audio pelafalan & terjemahan.</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 p-3.5 rounded-2xl">
+            <span class="text-lg">🎙️</span>
+            <h3 class="font-bold text-xs sm:text-sm mt-1">Simulasi Dialog</h3>
+            <p class="text-[11px] text-emerald-100/80 mt-0.5">Rekam percakapan dua arah otomatis dengan penilaian lafaz.</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 p-3.5 rounded-2xl">
+            <span class="text-lg">📚</span>
+            <h3 class="font-bold text-xs sm:text-sm mt-1">Mufradhat & Kuis</h3>
+            <p class="text-[11px] text-emerald-100/80 mt-0.5">Perkaya kosakata dan uji pemahaman secara lisan.</p>
+          </div>
+        </div>
+
+        <!-- Tombol Masuk Utama -->
+        <div class="pt-4">
+          <button
+            type="button"
+            onclick="enterMainApp()"
+            class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm sm:text-base px-8 py-4 rounded-2xl shadow-lg shadow-emerald-950/40 transition-all transform hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center gap-2.5 cursor-pointer"
+          >
+            <span>Mulai Belajar Sekarang</span>
+            <span>➔</span>
+          </button>
+        </div>
+      </main>
+
+      <!-- Footer Identitas Penyusun -->
+      <footer class="relative z-10 text-center text-xs text-emerald-200/80 border-t border-white/10 pt-4 max-w-5xl mx-auto w-full">
+        <p>Disusun oleh: <strong class="text-white">[Falihah Nailatu Syarafah, Ramelda Fitri, Alissa Sulistia]</strong> • Proyek Akhir Maharah Kalam</p>
+      </footer>
+    </div>
+
+    <!-- KONTEN UTAMA APLIKASI (Tersembunyi saat awal dibuka) -->
+    <div id="main-app" class="hidden">
+      
+      <!-- (Seluruh kode header, navigasi tab Materi, Latihan, Mufradhat, Kuis milikmu ada di dalam sini) -->
+
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="bg-emerald-700 text-white shadow-md">
+      <div
+        class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center"
+      >
+        <div class="flex items-center space-x-3">
+          <span
+            class="bg-emerald-600 text-amber-300 text-xl font-bold p-2 rounded-lg font-arabic"
+            >الكلام</span
+          >
+          <div>
+            <h1 class="font-bold text-lg leading-tight">
+              Media Ajar Maharah Kalam
+            </h1>
+            <p class="text-xs text-emerald-100">
+              Fokus Evaluasi & Indikator Pengucapan Bahasa Arab
+            </p>
+          </div>
+        </div>
+        <div
+          class="text-right text-xs bg-emerald-800 px-3 py-1.5 rounded-lg border border-emerald-600"
+        >
+          <span class="block text-emerald-200">Modul Evaluasi Suara:</span>
+          <span id="speech-status" class="font-semibold text-amber-300"
+            >Aktif & Siap Menilai</span
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="max-w-4xl mx-auto px-4 py-6 flex-1 w-full space-y-6">
+     <!-- Navigasi Menu Tab -->
+      <div
+        class="flex flex-col sm:flex-row rounded-xl bg-white p-1.5 shadow-sm border border-slate-200 gap-1"
+      >
+        <button
+          onclick="switchTab('materi')"
+          id="btn-materi"
+          class="flex-1 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:text-emerald-700 transition-all"
+        >
+          📖 Materi
+        </button>
+        <button
+          onclick="switchTab('hiwar')"
+          id="btn-hiwar"
+          class="flex-1 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:text-emerald-700 transition-all"
+        >
+          💬 Latihan Muhadatsah
+        </button>
+        <button
+          onclick="switchTab('mufradat')"
+          id="btn-mufradat"
+          class="flex-1 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:text-emerald-700 transition-all"
+        >
+          📚 mufradhat
+        </button>
+        <button
+          onclick="switchTab('kuis')"
+          id="btn-kuis"
+          class="flex-1 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:text-emerald-700 transition-all"
+        >
+          📝 Kuis Teori Lisan
+        </button>
+      </div>
+
+      <!-- TAB 1: MATERI (NASKAH DIALOG DUA ORANG) -->
+      <section id="tab-materi" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-3 border-b pb-4">
+            <div>
+              <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-200">Bahan Bacaan Hiwar</span>
+              <h2 class="font-bold text-lg text-slate-800 mt-1">Materi Teks Percakapan (Dua Orang)</h2>
+            </div>
+            <select
+              id="materi-topic-select"
+              onchange="renderMateriContent()"
+              class="bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-3 py-2 outline-none focus:border-emerald-600 font-medium"
+            >
+              <option value="1">1. perkenalan (التَّعَارُف)</option>
+              <option value="2">2. Di Kantin Kampus (فِي مَقْصَفِ الْجَامِعَةِ)</option>
+              <option value="3">3. Di Kantor Prodi (فِي مَكْتَبِ قِسْمِ تَعْلِيمِ اللُّغَةِ الْعَرَبِيَّةِ)</option>
+              <option value="4">4. Di Perpustakaan (فِي الْمَكْتَبَةِ)</option>
+            </select>
+          </div>
+          <div id="materi-dialog-container" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: HIWAR (PERCAKAPAN + BANYAK PILIHAN LATIHAN SPEAKING) -->
+      <section id="tab-hiwar" class="space-y-4">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <div
+            class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-3 border-b pb-4"
+          >
+            <div>
+              <span
+                class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-200"
+                >Bank Latihan Kalam</span
+              >
+              <h2 class="font-bold text-lg text-slate-800 mt-1">
+                Pilih Tema Percakapan Lisan
+              </h2>
+            </div>
+            <!-- Pilihan Menu Topik Latihan -->
+            <select
+              id="topic-select"
+              onchange="changeHiwarTopic()"
+              class="bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-3 py-2 outline-none focus:border-emerald-600 font-medium"
+            >
+              <option value="1">1. perkenalan (التَّعَارُف)</option>
+              <option value="2">2. Di Kantin Kampus (فِي مَقْصَفِ الْجَامِعَةِ)</option>
+              <option value="3">3. Di Kantor Prodi (فِي مَكْتَبِ قِسْمِ تَعْلِيمِ اللُّغَةِ الْعَرَبِيَّةِ)</option>
+              <option value="4">4. Di Perpustakaan (فِي الْمَكْتَبَةِ)</option>
+            </select>
+          </div>
+
+          <!-- Wadah Percakapan Berurutan (Otomatis Dirender per Giliran) -->
+          <div id="hiwar-turns-container" class="space-y-6 mb-6"></div> 
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MUFRADAT (KOSAKATA) -->
+      <section id="tab-mufradat" class="hidden space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div
+            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center"
+          >
+            <div>
+              <span class="text-xs text-emerald-600 font-semibold"
+                >Kata Benda</span
+              >
+              <p class="font-arabic text-3xl text-right my-2" dir="rtl">
+               أَهْلًا وَسَهْلًا 
+              </p>
+              <p class="text-sm font-medium">ahlan wa sahlan (selamat datang)</p>
+            </div>
+            <button
+              onclick="speakText('أَهْلًا وَسَهْلًا', 'audio mufradhat/mufradhat-1.mp3.mp3')"
+              class="bg-emerald-50 text-emerald-700 p-3 rounded-xl hover:bg-emerald-100 transition-colors"
+            >
+              🔊
+            </button>
+          </div>
+          
+          <div
+            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center"
+          >
+            <div>
+              <span class="text-xs text-emerald-600 font-semibold"
+                >Kata Benda</span
+              >
+              <p class="font-arabic text-3xl text-right my-2" dir="rtl">
+                كِتَابٌ
+              </p>
+              <p class="text-sm font-medium">Kitabun (Buku)</p>
+            </div>
+            <button
+              onclick="speakText('كِتَابٌ', 'audio mufradhat/mufradhat-2.mp3.mp3')"
+              class="bg-emerald-50 text-emerald-700 p-3 rounded-xl hover:bg-emerald-100 transition-colors"
+            >
+              🔊
+            </button>
+          </div>
+          
+          <div
+            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center"
+          >
+            <div>
+              <span class="text-xs text-emerald-600 font-semibold"
+                >Kata Benda</span
+              >
+              <p class="font-arabic text-3xl text-right my-2" dir="rtl">
+                مَكْتَبٌ
+              </p>
+              <p class="text-sm font-medium">Maktabun (Meja)</p>
+            </div>
+            <button
+              onclick="speakText('مَكْتَبٌ', 'audio mufradhat/mufradhat-3.mp3.mp3')"
+              class="bg-emerald-50 text-emerald-700 p-3 rounded-xl hover:bg-emerald-100 transition-colors"
+            >
+              🔊
+            </button>
+          </div>
+
+          <div
+            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center"
+          >
+            <div>
+              <span class="text-xs text-emerald-600 font-semibold"
+                >Kata Benda</span
+              >
+              <p class="font-arabic text-3xl text-right my-2" dir="rtl">
+                سَبُّورَةٌ
+              </p>
+              <p class="text-sm font-medium">Sabburotun (Papan Tulis)</p>
+            </div>
+            <button
+              onclick="speakText('سَبُّورَةٌ', 'audio mufradhat/mufradhat-4.mp3.mp3')"
+              class="bg-emerald-50 text-emerald-700 p-3 rounded-xl hover:bg-emerald-100 transition-colors"
+            >
+              🔊
+            </button>
+          </div>
+
+          <div
+            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center"
+          >
+            <div>
+              <span class="text-xs text-emerald-600 font-semibold"
+                >Kata Benda</span
+              >
+              <p class="font-arabic text-3xl text-right my-2" dir="rtl">
+                مَقْصَفٌ
+              </p>
+              <p class="text-sm font-medium">Maqshofun (Kantin)</p>
+            </div>
+            <button
+              onclick="speakText('مَقْصَفٌ', 'audio mufradhat/mufradhat-5.mp3.mp3')"
+              class="bg-emerald-50 text-emerald-700 p-3 rounded-xl hover:bg-emerald-100 transition-colors"
+            >
+              🔊
+            </button>
+          </div>
+            
+          <div
+            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center"
+          >
+            <div>
+              <span class="text-xs text-emerald-600 font-semibold"
+                >Kata Benda</span
+              >
+              <p class="font-arabic text-3xl text-right my-2" dir="rtl">
+                عَصِيْرٌ 
+              </p>
+              <p class="text-sm font-medium">'Ashirun (jus)</p>
+            </div>
+            <button
+              onclick="speakText('عَصِيْرٌ', 'audio mufradhat/mufradhat-6.mp3.mp3')"
+              class="bg-emerald-50 text-emerald-700 p-3 rounded-xl hover:bg-emerald-100 transition-colors"
+            >
+              🔊
+            </button>
+          </div>
+
+          <div
+            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center"
+          >
+            <div>
+              <span class="text-xs text-emerald-600 font-semibold"
+                >Kata Benda</span
+              >
+              <p class="font-arabic text-3xl text-right my-2" dir="rtl">
+                جَوْعَان
+              </p>
+              <p class="text-sm font-medium">jau'an (lapar)</p>
+            </div>
+            <button
+              onclick="speakText('جَوْعَان', 'audio mufradhat/mufradhat-7.mp3.mpeg')"
+              class="bg-emerald-50 text-emerald-700 p-3 rounded-xl hover:bg-emerald-100 transition-colors"
+            >
+              🔊
+            </button>
+          </div>
+
+          <div
+            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center"
+          >
+            <div>
+              <span class="text-xs text-emerald-600 font-semibold"
+                >Kata Benda</span
+              >
+              <p class="font-arabic text-3xl text-right my-2" dir="rtl">
+                هِوَايَةٌ
+              </p>
+              <p class="text-sm font-medium">hiwayatun (hobi)</p>
+            </div>
+            <button
+              onclick="speakText('هِوَايَةٌ', 'audio mufradhat/mufradhat-8.mp3.mpeg')"
+              class="bg-emerald-50 text-emerald-700 p-3 rounded-xl hover:bg-emerald-100 transition-colors"
+            >
+              🔊
+            </button>
+          </div>
+        </div>
+      </section>
+      
+      <!-- TAB 4: KUIS TEORI LISAN (REKAM SUARA + PUTAR ULANG + TRANSKRIP) -->
+      <section id="tab-kuis" class="hidden space-y-4">
+        <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 mb-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-base text-emerald-900">Kuis Teori Lisan (Jawab dengan Suara)</h3>
+              <p class="text-xs text-emerald-800">
+                Baca soal, rekam jawabanmu dalam bahasa Arab, lalu putar ulang rekaman atau rekam ulang jika belum tepat.
+              </p>
+            </div>
+            <span class="text-xs font-semibold bg-white text-emerald-700 px-3 py-1 rounded-full border border-emerald-200">
+              Rekam & Putar Ulang
+            </span>
+          </div>
+
+          <div id="kuis-lisan-container" class="space-y-4"></div>
+        </div>
+
+        <div
+          id="quiz-result-box"
+          class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-2"
+        >
+          <h3 class="text-lg font-bold text-emerald-800">
+            Hasil Evaluasi Kuis
+          </h3>
+          <div
+            id="score-display"
+            class="text-3xl font-extrabold text-emerald-600"
+          >
+            0 / 100
+          </div>
+          <p id="score-feedback" class="text-sm text-slate-600"></p>
+          <button
+            onclick="resetOralQuizState()"
+            class="mt-3 text-xs bg-emerald-200 text-emerald-900 px-4 py-2 rounded-lg font-semibold hover:bg-emerald-300 transition-colors"
+          >
+            🔄 Ulangi Kuis
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="text-center py-4 text-xs text-slate-400 border-t border-slate-200 mt-8"
+    >
+      Media Pembelajaran Bahasa Arab &bull; Maharah Kalam
+    </footer>
+
+    <!-- Script JavaScript -->
+    <script>
+      // Bank Soal Latihan Muhadatsah (Hiwar)
+      const hiwarTopics = {
+        1: { 
+          speaker1: "عَلِيّ (Ali)",
+          speaker2: "أَحْمَد (Ahmad)",
+          turns: [ 
+            { 
+              stimulus: "السَّلَامُ عَلَيْكُمْ، صَبَاحُ الْخَيْرِ يا اخي",
+              stimulusTrans: "As-salamu 'alaykum, Shabahu al-khayr ya akhi",
+              stimulusMeaning: "Artinya: Semoga keselamatan tercurah atasmu, selamat pagi saudaraku",
+              stimulusAudio: "audio-muhadastah/audiotopik1-salam-stimulus.mp3.mpeg",  
+              target: "وَعَلَيْكُمُ السَّلَامُ، صَبَاحُ النُّورِ يَا أَخِي",
+              targetTrans: "Wa 'alaykumu s-salam, shabahan-nuur ya akhi",
+              targetMeaning: "Artinya: Dan semoga keselamatan juga tercurah kepadamu. Selamat pagi juga, wahai saudaraku",
+              targetAudio: "audio-muhadastah/audiotopik1-salam-jawab.mp3.mpeg",
+            },
+            {
+              stimulus: "كَيْفَ حَالُكَ؟",
+              stimulusTrans: "kayfa haluk?",
+              stimulusMeaning: "Artinya: bagaimana kabarmu?",
+              stimulusAudio: "audio-muhadastah/audiotopik1-turn1-stimulus.mp3.mpeg",  
+              target: "أَنَا بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ",
+              targetTrans: "ana bi-khayr, wa al-hamdu lillah",
+              targetMeaning: "Artinya: Saya baik-baik saja alhamdulillah",
+              targetAudio: "audio-muhadastah/audiotopik1-turn1-target.mp3.mpeg",
+            },
+            {
+              stimulus: "مَا اسْمُكَ وَمَا عَمَلُكَ؟",
+              stimulusTrans: "Ma ismuka wa ma 'amaluk?",
+              stimulusMeaning: "Artinya: Siapa namamu dan apa pekerjaanmu?",
+              stimulusAudio: "audio-muhadastah/audiotopik1-turn2-stimulus.mp3.mpeg",
+              target: "اسْمِي أَحْمَدُ وَأَنَا طَالِبٌ",
+              targetTrans: "Ismi Ahmad wa ana thalib",
+              targetMeaning: "Artinya: Nama saya Ahmad dan saya seorang pelajar",
+              targetAudio: "audio-muhadastah/audiotopik1-turn2-target.mp3.mpeg",
+            },
+            { 
+              stimulus: "مِنْ أَيْنَ أَنْتَ وَأَيْنَ تَسْكُنُ؟",
+              stimulusTrans: "Min aina anta wa aina taskun?",
+              stimulusMeaning: "Artinya: Dari mana kamu dan di mana kamu tinggal?",
+              stimulusAudio: "audio-muhadastah/audiotopik1-turn3-stimulus.mp3.mpeg",
+              target: "أَنَا مِنْ إِندُونِيسِيَا وَأَسْكُنُ فِي آتشيه",
+              targetTrans: "Ana min Indunisiya wa askun fi Atshih",
+              targetMeaning: "Artinya: Saya berasal dari Indonesia dan saya tinggal di Aceh.",
+              targetAudio: "audio-muhadastah/audiotopik1-turn3-target.mp3.mpeg",
+            },
+            {
+              stimulus: "مَا هِوَايَتُكَ؟",
+              stimulusTrans: "Ma hiwayatuk?",
+              stimulusMeaning: "Artinya: Apa hobimu?",
+              stimulusAudio: "audio-muhadastah/audiotopik1-turn4-stimulus.mp3.mp3",
+              target: "هِوَايَتِي قِرَاءَةُ الْكُتُبِ وَالرِّيَاضَةُ",
+              targetTrans: "Hiwayati qira'atul kutubi war-riyadhah",
+              targetMeaning: "Artinya: Hobiku adalah membaca buku dan berolahraga.",
+              targetAudio: "audio-muhadastah/audiotopik1-turn4-target.mp3.mpeg",
+            },
+          ],
+        },
+        2: {
+          speaker1: "فَاطِمَة (Fatimah)",
+          speaker2: "عَائِشَة (Aisyah)",
+          turns: [
+            {
+              stimulus: "السَّلَامُ عَلَيْكِ يَا عَائِشَةُ",
+              stimulusTrans: "Assalāmu‘alaiki yā aisyah",
+              stimulusMeaning: "Artinya: Semoga keselamatan tercurah atasmu, wahai aisyah",
+              stimulusAudio: "audio-muhadastah/audiotopik2-salam-stimulus.mp3.mpeg",
+              target: "وَعَلَيْكِ السَّلَامُ. إِلَى أَيْنَ تَذْهَبِينَ؟",
+              targetTrans: "Wa‘alaiki as-salāmu. Ilā aina tadzhabīna",
+              targetMeaning: "Artinya: Dan semoga keselamatan juga menyertaimu. Ke mana kamu pergi?",
+              targetAudio: "audio-muhadastah/audiotopik2-salam-jawab.mp3.mpeg",
+            },
+            {
+              stimulus: "أَذْهَبُ إِلَى الْمَقْصَفِ، أَنَا جَائِعَةٌ",
+              stimulusTrans: "Adzhabu ilā al-maqṣafi, anā jā'i'atun",
+              stimulusMeaning: "Artinya: Saya mau ke kantin, saya lapar",
+              stimulusAudio: "audio-muhadastah/audiotopik2-turn1-stimulus.mp3.mpeg",
+              target: "هَلْ نَذْهَبُ مَعًا؟",
+              targetTrans: "Hal nadzhabu ma'an?",
+              targetMeaning: "Artinya: Apakah kita pergi bersama?",
+              targetAudio: "audio-muhadastah/audiotopik2-turn1-target.mp3.mpeg",
+            },
+            {
+              stimulus: "نَعَمْ، هَيَّا بِنَا",
+              stimulusTrans: "Na'am, hayyā binā",
+              stimulusMeaning: "Artinya: Iya, ayo",
+              stimulusAudio: "audio-muhadastah/audiotopik2-turn2-stimulus.mp3.mpeg",
+              target: "مَاذَا تُرِيدِينَ أَنْ تَأْكُلِي؟",
+              targetTrans: "Mādzā turīdīna an ta'kulī?",
+              targetMeaning: "Artinya: Apa yang ingin kamu makan?",
+              targetAudio: "audio-muhadastah/audiotopik2-turn2-target.mp3.mpeg",
+            },
+            {
+              stimulus: "أُرِيدُ أَنْ آكُلَ الْأَرُزَّ وَالدَّجَاجَ",
+              stimulusTrans: "Urīdu an ākula al-aruzza wa ad-dajāja",
+              stimulusMeaning: "Artinya: Saya ingin makan nasi dan ayam",
+              stimulusAudio: "audio-muhadastah/audiotopik2-turn3-stimulus.mp3.mpeg",
+              target: "أَنَا أُرِيدُ أَنْ أَشْرَبَ عَصِيرًا",
+              targetTrans: "Anā urīdu an asyraba 'aṣīran",
+              targetMeaning: "Artinya: Saya ingin minum jus.",
+              targetAudio: "audio-muhadastah/audiotopik2-turn3-target.mp3.mpeg",
+            },
+            {
+              stimulus: "حَسَنًا، بَعْدَ ذَلِكَ نَعُودُ إِلَى الْفَصْلِ",
+              stimulusTrans: "Ḥasanan, ba'da dzālika na'ūdu ilā al-faṣli",
+              stimulusMeaning: "Artinya: Baiklah, setelah itu kita kembali ke kelas",
+              stimulusAudio: "audio-muhadastah/audiotopik2-turn4-stimulus.mp3.mpeg",
+              target: "نَعَمْ، هَيَّا بِنَا",
+              targetTrans: "Na'am, hayyā binā",
+              targetMeaning: "Artinya: Ya, mari kita berangkat",
+              targetAudio: "audio-muhadastah/audiotopik2-turn4-target.mp3.mpeg",
+            },  
+          ],
+        },
+        3: {
+          speaker1: "عَائِشَةُ (Aisyah)",
+          speaker2: " أُسْتَاذَةُ (Ustadzah)",
+          turns: [
+            {
+              stimulus: "السَّلَامُ عَلَيْكُمْ يَا أُسْتَاذَةُ",
+              stimulusTrans: "Assalamualaikum, ya Ustadzah",
+              stimulusMeaning: "Artinya: Assalamualaikum, Ustazah",
+              stimulusAudio: "",
+              target: " وَعَلَيْكُمُ السَّلَامُ تَفَضَّلِي، مَاذَا تُرِيدِينَ؟",
+              targetTrans: "wa'alaikumussalam, tafadhaliy, ma-dza turidina?",
+              targetMeaning: "Artinya:  Waalaikumussalam, silakan masuk. Apa yang kamu inginkan?",
+              targetAudio: "audio-muhadastah/audiotopik3-salam-jawab.mp3.mp3", 
+            },
+            {
+              stimulus: "عَفْوًا يَا أُسْتَاذَةُ، أُرِيدُ أَنْ أَسْتَعِيرَ مِفْتَاحَ الْفَصْلِ",
+              stimulusTrans: "",
+              stimulusMeaning: "Artinya: Permisi, Ustazah. Saya ingin meminjam kunci kelas",
+              stimulusAudio: "",
+              target: "لِمَاذَا تَحْتَاجِينَ إِلَى مِفْتَاحِ الْفَصْلِ؟",
+              targetTrans: "",
+              targetMeaning: "Artinya: Mengapa kamu membutuhkan kunci kelas?",
+              targetAudio: "audio-muhadastah/audiotopik3-turn1-target.mp3.mp3", 
+            },
+            {
+              stimulus: "لَدَيْنَا مُحَاضَرَةٌ الْيَوْمَ، وَلَكِنَّ الْفَصْلَ مُغْلَقٌ",
+              stimulusTrans: "",
+              stimulusMeaning: "Artinya: Hari ini kami ada perkuliahan, tetapi kelasnya terkunci",
+              stimulusAudio: "",
+              target: "فِي أَيِّ فَصْلٍ سَتَدْرُسِينَ؟",
+              targetTrans: "",
+              targetMeaning: "Artinya: Di kelas berapa kalian akan belajar",
+              targetAudio: "audio-muhadastah/audiotopik3-turn2-target.mp3.mp3", 
+            },
+            {
+              stimulus: " سَنَدْرُسُ فِي الْفَصْلِ الثَّانِي، يَا أُسْتَاذَةُ",
+              stimulusTrans: "",
+              stimulusMeaning: "Artinya:  Kami akan belajar di kelas dua, Ustazah",
+              stimulusAudio: "",
+              target: "حَسَنًا، هَلْ تَحْتَاجِينَ إِلَى جِهَازِ الْعَرْضِ أَيْضًا؟",
+              targetTrans: "",
+              targetMeaning: "Artinya: Baik, apakah kamu juga membutuhkan infokus?",
+              targetAudio: "audio-muhadastah/audiotopik3-turn3-target.mp3.mp3",  
+            },
+            {
+              stimulus: " نَعَمْ، يَا أُسْتَاذَةُ، نَحْتَاجُ إِلَى جِهَازِ الْعَرْضِ لِتَقْدِيمِ الْبَحْثِ",
+              stimulusTrans: "",
+              stimulusMeaning: "Artinya: Ya, Ustazah. Kami membutuhkan infokus untuk mempresentasikan makalah",
+              stimulusAudio: "",
+              target: "هَلْ أَحْضَرْتُنَّ الْحَاسُوبَ الْمَحْمُولَ؟",
+              targetTrans: "",
+              targetMeaning: "Artinya: Apakah kalian sudah membawa laptop?",
+              targetAudio: "",   
+            },
+            {
+              stimulus: "نَعَمْ، أَحْضَرْنَا الْحَاسُوبَ وَمِلَفَّ الْعَرْضِ",
+              stimulusTrans: "",
+              stimulusMeaning: "Artinya: Ya, kami sudah membawa laptop dan file presentasi",
+              stimulusAudio: "",
+              target: " حَسَنًا، انْتَظِرِي قَلِيلًا، سَأُحْضِرُ لَكِ الْمِفْتَاحَ وَجِهَازَ الْعَرْضِ",
+              targetTrans: "",
+              targetMeaning: "Artinya:  Baik, tunggu sebentar. Saya akan mengambilkan kunci dan infokus untukmu",
+              targetAudio: "",  
+            },
+            {
+              stimulus: "شُكْرًا جَزِيلًا يَا أُسْتَاذَةُ",
+              stimulusTrans: "",
+              stimulusMeaning: "Artinya: Terima kasih banyak, Ustazah",
+              stimulusAudio: "",
+              target: "تَفَضَّلِي، هَذَا الْمِفْتَاحُ وَهَذَا جِهَازُ الْعَرْضِ. وَأَرْجُو أَنْ تُحَافِظِي عَلَيْهِمَا",
+              targetTrans: "",
+              targetMeaning: "Artinya: Silakan, ini kunci dan infokusnya. Saya harap kamu menjaganya",
+              targetAudio: "", 
+            },
+            {
+              stimulus: "حَاضِرٌ يَا أُسْتَاذَةُ، سَأُعِيدُهُمَا بَعْدَ انْتِهَاءِ الْمُحَاضَرَةِ",
+              stimulusTrans: "",
+              stimulusMeaning: "Artinya: Baik Ustazah. Saya akan mengembalikan keduanya setelah perkuliahan selesai",
+              stimulusAudio: "",
+              target: "لَا تَنْسَيْ أَنْ تُعِيدِي الْمِفْتَاحَ إِلَى الْقِسْمِ",
+              targetTrans: "",
+              targetMeaning: "Artinya: Jangan lupa mengembalikan kunci ke prodi",
+              targetAudio: "", 
+            },
+            {
+              stimulus: "آمِينَ، السَّلَامُ عَلَيْكُمْ",
+              stimulusTrans: "",
+              stimulusMeaning: "Artinya: Aamiin, Assalamualaikum",
+              stimulusAudio: "",
+              target: "وَعَلَيْكُمُ السَّلَامُ",
+              targetTrans: "",
+              targetMeaning: "Wa'alaikumussalam",
+              targetAudio: "", 
+            },
+          ],
+        },
+        4: {
+          speaker1: "فَاطِمَةَ (Fatimah)",
+          speaker2: "أُسْتَاذُ (Ustadz)",
+          turns: [
+            {
+              stimulus: "السَّلَامُ عَلَيْكُمْ، يَا أُسْتَاذُ",
+              stimulusTrans: "",
+              stimulusMeaning: "Artinya: Assalamu'alaikum ustadz",
+              stimulusAudio: "",
+              target: "وَعَلَيْكُمُ السَّلَامُ، أَهْلًا وَسَهْلًا. كَيْفَ أُسَاعِدُكِ؟",
+              targetTrans: "",
+              targetMeaning: "Artinya: Wa'alaikumussalam, selamat datang. Ada yang bisa saya bantu?",
+              targetAudio: "", 
+            },
+            {
+              stimulus: "أُرِيدُ أَنْ أَبْحَثَ عَنْ كِتَابٍ فِي اللُّغَةِ الْعَرَبِيَّةِ",
+              stimulusTrans: "",
+              stimulusMeaning: "Artinya: Saya ingin mencari buku tentang bahasa Arab",
+              stimulusAudio: "",
+              target: "مَا نَوْعُ الْكِتَابِ الَّذِي تَبْحَثِينَ عَنْهُ؟",
+              targetTrans: "",
+              targetMeaning: "Artinya: Buku jenis apa yang sedang kamu cari?",
+              targetAudio: "", 
+            },
+            {
+              stimulus: "أَبْحَثُ عَنْ كِتَابِ النَّحْوِ وَالصَّرْفِ",
+              stimulusTrans: "",
+              stimulusMeaning: "Artinya: Saya mencari buku nahwu dan sharaf",
+              stimulusAudio: "",
+              target: "هَذِهِ الْكُتُبُ مَوْجُودَةٌ فِي الرَّفِّ الثَّانِي",
+              targetTrans: "",
+              targetMeaning: "Artinya: Buku-buku tersebut ada di rak kedua",
+              targetAudio: "", 
+            },
+            {
+              stimulus: "هَلْ يُمْكِنُنِي اسْتِعَارَةُ هَذَا الْكِتَابِ؟",
+              stimulusTrans: "",
+              stimulusMeaning: "Artinya: Apakah saya boleh meminjam buku ini?",
+              stimulusAudio: "",
+              target: "نَعَمْ، هَلْ لَدَيْكِ بِطَاقَةُ الْمَكْتَبَةِ؟",
+              targetTrans: "",
+              targetMeaning: "Artinya: Tentu, apakah kamu mempunyai kartu perpustakaan?",
+              targetAudio: "", 
+            },
+            {
+              stimulus: "نَعَمْ، هَذِهِ بِطَاقَتِي",
+              stimulusTrans: "",
+              stimulusMeaning: "Artinya: Iya, ini kartu saya",
+              stimulusAudio: "",
+              target: "حَسَنًا، مِنْ فَضْلِكِ، اكْتُبِي اسْمَكِ فِي دَفْتَرِ الِاسْتِعَارَةِ",
+              targetTrans: "",
+              targetMeaning: "Artinya: Baik, silakan tulis namamu di buku peminjaman",
+              targetAudio: "", 
+            },
+            {
+              stimulus: "حَسَنًا، كَمْ يَوْمًا يُمْكِنُنِي أَنْ أَسْتَعِيرَ الْكِتَابَ؟",
+              stimulusTrans: "",
+              stimulusMeaning: "Artinya: Baik, berapa hari saya boleh meminjam buku ini?",
+              stimulusAudio: "",
+              target: "يُمْكِنُكِ اسْتِعَارَتُهُ لِمُدَّةِ أُسْبُوعٍ وَاحِدٍ",
+              targetTrans: "",
+              targetMeaning: "Artinya: : Kamu boleh meminjamnya selama satu minggu",
+              targetAudio: "", 
+            },
+            {
+              stimulus: "شُكْرًا جَزِيلًا، يَا أُسْتَاذُ",
+              stimulusTrans: "",
+              stimulusMeaning: "Artinya: Terima kasih banyak, ustadz",
+              stimulusAudio: "",
+              target: "عَلَى الرَّحْبِ وَالسَّعَةِ، وَلَا تَنْسَيْ إِعَادَةَ الْكِتَابِ فِي الْمَوْعِدِ الْمُحَدَّدِ",
+              targetTrans: "",
+              targetMeaning: "Artinya: : Sama-sama. Jangan lupa mengembalikan buku tepat pada waktunya",
+              targetAudio: "", 
+            },
+            {
+              stimulus: "إِنْ شَاءَ اللهُ، إِلَى اللِّقَاءِ",
+              stimulusTrans: "",
+              stimulusMeaning: "Artinya: Insyaallah, sampai jumpa",
+              stimulusAudio: "",
+              target: "إِلَى اللِّقَاءِ",
+              targetTrans: "",
+              targetMeaning: "Artinya: : Sampai jumpa",
+              targetAudio: "", 
+            },
+          ],
+        },
+      };
+
+      // Bank Soal Kuis Teori Lisan
+      const oralQuizQuestions = [
+        {
+          id: 1,
+          question: "إِذَا لَقِيتَ صَدِيقَكَ فِي الصَّبَاحِ، مَاذَا تَقُولُ لَهُ؟",
+          translation: "Jika kamu bertemu temanmu di pagi hari, apa yang kamu katakan kepadanya?",
+          note: "Gunakan ungkapan sapaan pagi dalam bahasa Arab.",
+          sampleAnswer: "صَبَاحُ الْخَيْرِ",
+          acceptedAnswers: ["صباح الخير", "صباح النور", "السلام عليكم"]
+        },
+        {
+          id: 2,
+          question: "إِذَا أَرَدْتَ أَنْ تَأْكُلَ الْأَرُزَّ وَالدَّجَاجَ، فَكَيْفَ تَقُولُ ذَلِكَ بِالْعَرَبِيَّةِ؟",
+          translation: "Jika kamu ingin makan nasi dan ayam, bagaimana kamu mengatakannya dalam bahasa Arab?",
+          note: "Ungkapkan keinginan makan nasi dan ayam.",
+          sampleAnswer: "أُرِيدُ أَنْ آكُلَ الْأَرُزَّ وَالدَّجَاجَ",
+          acceptedAnswers: ["اريد أن آكل الأرز والدجاج", "أريد الأرز والدجاج"]
+        }
+      ];
+      
+      // Fungsi Menampilkan Teks Naskah Materi Percakapan Dua Orang
+      function renderMateriContent() {
+        const selectedId = document.getElementById("materi-topic-select").value;
+        const data = hiwarTopics[selectedId];
+        const container = document.getElementById("materi-dialog-container");
+
+        if (!data || !container) return;
+
+        // Mengambil nama pembicara langsung dari data topik yang dipilih
+        const speaker1 = data.speaker1 || "Pembicara 1";
+        const speaker2 = data.speaker2 || "Pembicara 2";
+
+        container.innerHTML = data.turns
+          .map((turn) => {
+            const safeStimulus = escapeForJs(turn.stimulus);
+            const safeTarget = escapeForJs(turn.target);
+
+            return `
+              <div class="space-y-3">
+                <!-- Baris Pembicara 1 -->
+                <div class="flex flex-col items-end">
+                  <div class="max-w-xl w-full bg-emerald-50/70 border border-emerald-200 rounded-2xl rounded-tr-none p-4 space-y-1.5">
+                    <div class="flex justify-between items-center">
+                      <button
+                        type="button"
+                        onclick="speakText('${safeStimulus}', '${turn.stimulusAudio || ""}')"
+                        class="text-[11px] bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-md font-medium hover:bg-emerald-200 transition-colors"
+                      >
+                        🔊 Dengar
+                      </button>
+                      <span class="text-xs font-bold text-emerald-800">${speaker1}</span>
+                    </div>
+                    <p class="font-arabic text-2xl text-right leading-relaxed text-slate-900" dir="rtl">
+                      ${turn.stimulus}
+                    </p>
+                    <p class="text-xs text-slate-600 italic text-right">${turn.stimulusTrans}</p>
+                    <p class="text-xs text-slate-500 text-right border-t border-emerald-200/60 pt-1">
+                      ${turn.stimulusMeaning || ""}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Baris Pembicara 2 -->
+                <div class="flex flex-col items-start">
+                  <div class="max-w-xl w-full bg-slate-50 border border-slate-200 rounded-2xl rounded-tl-none p-4 space-y-1.5">
+                    <div class="flex justify-between items-center">
+                      <button
+                        type="button"
+                        onclick="speakText('${safeTarget}', '${turn.targetAudio || ""}')"
+                        class="text-[11px] bg-amber-100 text-amber-900 px-2.5 py-1 rounded-md font-medium hover:bg-amber-200 transition-colors"
+                      >
+                        🔊 Dengar
+                      </button>
+                      <span class="text-xs font-bold text-amber-800">${speaker2}</span>
+                    </div>
+                    <p class="font-arabic text-2xl text-right leading-relaxed text-slate-900" dir="rtl">
+                      ${turn.target}
+                    </p>
+                    <p class="text-xs text-slate-600 italic">${turn.targetTrans}</p>
+                    ${
+                      turn.targetMeaning
+                        ? `<p class="text-xs text-slate-500 border-t border-slate-200 pt-1">${turn.targetMeaning}</p>`
+                        : ""
+                    }
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // Perbarui fungsi switchTab agar mendukung tab 'materi'
+      function switchTab(tabName) {
+        playButtonClickSound("click");
+        
+        // Ambil elemen section tab
+        const materiTab = document.getElementById("tab-materi");
+        const hiwarTab = document.getElementById("tab-hiwar");
+        const mufradatTab = document.getElementById("tab-mufradat");
+        const kuisTab = document.getElementById("tab-kuis");
+
+        // Ambil elemen tombol navigasi tab
+        const btnMateri = document.getElementById("btn-materi");
+        const btnHiwar = document.getElementById("btn-hiwar");
+        const btnMufradat = document.getElementById("btn-mufradat");
+        const btnKuis = document.getElementById("btn-kuis");
+
+        const defaultClass = "flex-1 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:text-emerald-700 transition-all";
+        const activeClass = "flex-1 py-2.5 text-sm font-semibold rounded-lg bg-emerald-700 text-white transition-all shadow-sm";
+
+        // 1. Sembunyikan SEMUA tab terlebih dahulu
+        if (materiTab) materiTab.classList.add("hidden");
+        if (hiwarTab) hiwarTab.classList.add("hidden");
+        if (mufradatTab) mufradatTab.classList.add("hidden");
+        if (kuisTab) kuisTab.classList.add("hidden");
+
+        // 2. Kembalikan SEMUA tombol ke style default (tidak ada yang hijau)
+        if (btnMateri) btnMateri.className = defaultClass;
+        if (btnHiwar) btnHiwar.className = defaultClass;
+        if (btnMufradat) btnMufradat.className = defaultClass;
+        if (btnKuis) btnKuis.className = defaultClass;
+
+        // 3. Tampilkan tab yang dipilih dan beri warna hijau (activeClass) pada tombolnya
+        if (tabName === "materi") {
+          if (materiTab) materiTab.classList.remove("hidden");
+          if (btnMateri) btnMateri.className = activeClass;
+        } else if (tabName === "hiwar") {
+          if (hiwarTab) hiwarTab.classList.remove("hidden");
+          if (btnHiwar) btnHiwar.className = activeClass;
+        } else if (tabName === "mufradat") {
+          if (mufradatTab) mufradatTab.classList.remove("hidden");
+          if (btnMufradat) btnMufradat.className = activeClass;
+        } else if (tabName === "kuis") {
+          if (kuisTab) kuisTab.classList.remove("hidden");
+          if (btnKuis) btnKuis.className = activeClass;
+        }
+      }
+
+      function escapeForJs(str = "") {
+        return str.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      }
+
+      // Web Audio API untuk efek suara klik tombol
+      let clickAudioCtx = null;
+      function playButtonClickSound(type = "click") {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+
+          if (!clickAudioCtx) {
+            clickAudioCtx = new AudioCtx();
+          }
+          if (clickAudioCtx.state === "suspended") {
+            clickAudioCtx.resume();
+          }
+
+          const now = clickAudioCtx.currentTime;
+          const osc = clickAudioCtx.createOscillator();
+          const gain = clickAudioCtx.createGain();
+
+          if (type === "submit") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(780, now + 0.12);
+          } else {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(640, now);
+            osc.frequency.exponentialRampToValueAtTime(320, now + 0.055);
+          }
+
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + (type === "submit" ? 0.14 : 0.06));
+
+          osc.connect(gain);
+          gain.connect(clickAudioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + (type === "submit" ? 0.15 : 0.065));
+        } catch (_) {}
+      }
+
+      // Fungsi Pemutar Audio Aman dengan Fallback Suara Browser
+      function speakText(text, audioPath) {
+        playButtonClickSound("click");
+
+        const speakFallback = () => {
+          if (!text || !("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = "ar-SA";
+          window.speechSynthesis.speak(utterance);
+        };
+
+        if (!audioPath) {
+          speakFallback();
+          return;
+        }
+
+        const audio = new Audio(encodeURI(audioPath.trim()));
+        audio.addEventListener("error", speakFallback, { once: true });
+        audio.play().catch(speakFallback);
+      }
+
+      // Membuka atau Menyembunyikan (toggle) suatu elemen HTML
+      function toggleDetails(elementId) {
+        playButtonClickSound("click");
+        const el = document.getElementById(elementId);
+        if (el) {
+          el.classList.toggle("hidden");
+        }
+      }
+
+      function changeHiwarTopic() {
+        const selectedId = document.getElementById("topic-select").value;
+        const data = hiwarTopics[selectedId];
+        const container = document.getElementById("hiwar-turns-container");
+
+        if (!data || !container) return;
+
+        container.innerHTML = data.turns
+          .map((turn, index) => {
+            const safeStimulus = escapeForJs(turn.stimulus);
+            const safeTarget = escapeForJs(turn.target);
+
+            return `
+              <div class="p-4 rounded-2xl bg-slate-50/70 border border-slate-200 space-y-4">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-bold text-emerald-700">
+                    Bagian Percakapan ${index + 1}
+                  </span>
+                  <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-medium">
+                    Dialog Dua Arah (Q & A)
+                  </span>
+                </div>
+
+                <!-- Panduan Teks Dialog -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <!-- Kotak Panduan Pertanyaan (Peran 1) -->
+                  <div class="p-3.5 rounded-xl bg-white border border-slate-100 space-y-1.5">
+                    <p class="text-[11px] text-emerald-600 font-semibold">
+                      🗣️ Peran 1 (Pertanyaan):
+                    </p>
+                    <p class="font-arabic text-xl text-right leading-relaxed" dir="rtl">
+                      ${turn.stimulus}
+                    </p>
+                    <p class="text-xs text-slate-500 italic">${turn.stimulusTrans}</p>
+                    
+                    <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                      <button
+                        type="button"
+                        onclick="speakText('${safeStimulus}', '${turn.stimulusAudio || ""}')"
+                        class="text-[11px] bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-md font-medium hover:bg-emerald-200 transition-colors flex items-center gap-1"
+                      >
+                        🔊 Dengar Audio
+                      </button>
+                      <button
+                        type="button"
+                        onclick="toggleDetails('stimulus-details-${index}')"
+                        class="text-[11px] bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md font-medium hover:bg-slate-200 transition-colors"
+                      >
+                        👁️ Arti
+                      </button>
+                    </div>
+
+                    <div id="stimulus-details-${index}" class="hidden pt-1.5 border-t border-slate-100">
+                      <p class="text-[11px] text-slate-600 font-medium">${turn.stimulusMeaning || ""}</p>
+                    </div>
+                  </div>
+
+                  <!-- Kotak Panduan Jawaban (Peran 2) -->
+                  <div class="p-3.5 rounded-xl bg-amber-50/50 border border-amber-200/60 space-y-1.5">
+                    <p class="text-[11px] text-amber-700 font-semibold">
+                      💬 Peran 2 (Jawaban):
+                    </p>
+                    <p class="font-arabic text-xl text-right leading-relaxed" dir="rtl">
+                      ${turn.target}
+                    </p>
+                    <p class="text-xs text-slate-500 italic">${turn.targetTrans}</p>
+
+                    <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                      <button
+                        type="button"
+                        onclick="speakText('${safeTarget}', '${turn.targetAudio || ""}')"
+                        class="text-[11px] bg-amber-100 text-amber-900 px-2.5 py-1 rounded-md font-medium hover:bg-amber-200 transition-colors flex items-center gap-1"
+                      >
+                        🔊 Dengar Audio
+                      </button>
+                      <button
+                        type="button"
+                        onclick="toggleDetails('target-details-${index}')"
+                        class="text-[11px] bg-amber-100/70 text-amber-900 px-2.5 py-1 rounded-md font-medium hover:bg-amber-200 transition-colors"
+                      >
+                        👁️ Arti
+                      </button>
+                    </div>
+
+                    <div id="target-details-${index}" class="hidden pt-1.5 border-t border-amber-200/50">
+                      <p class="text-[11px] text-slate-600 font-medium">${turn.targetMeaning || ""}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Kontrol Mulai & Status Rekaman Beruntun -->
+                <div class="border-t border-slate-200/80 pt-3 space-y-2">
+                  <div class="flex flex-col sm:flex-row gap-2 items-center">
+                    <button
+                      type="button"
+                      onclick="startDualRoleConversation(${index}, '${safeStimulus}', '${safeTarget}')"
+                      id="btn-dual-${index}"
+                      class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl font-medium text-xs transition-all shadow-sm flex items-center justify-center gap-2"
+                    >
+                      🎙️ Mulai Dialog (Otomatis Q lalu A)
+                    </button>
+                    <div
+                      id="status-dual-${index}"
+                      class="flex-1 text-xs text-slate-600 italic bg-white px-3.5 py-2.5 rounded-xl w-full border border-slate-200"
+                    >
+                      Klik tombol untuk mulai merekam Peran 1 lalu otomatis lanjut ke Peran 2...
+                    </div>
+                  </div>
+
+                  <!-- KOTAK LAPORAN PENILAIAN DUA KOLOM (KIRI: PERTANYAAN, KANAN: JAWABAN) -->
+                  <div
+                    id="hiwar-eval-${index}"
+                    class="hidden p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3 mt-3"
+                  >
+                    <div class="flex justify-between items-center border-b border-emerald-200 pb-2.5">
+                      <h4 class="font-bold text-xs sm:text-sm text-emerald-900">
+                        📊 Laporan Indikator Maharah Kalam (Bagian ${index + 1})
+                      </h4>
+                      <span
+                        id="hiwar-total-score-${index}"
+                        class="bg-emerald-700 text-white font-extrabold text-xs sm:text-sm px-3 py-1 rounded-lg"
+                      >
+                        Total: 0 / 100
+                      </span>
+                    </div>
+
+                    <!-- Grid Dua Kolom: Kiri (Pertanyaan), Kanan (Jawaban) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                      <!-- Kolom Kiri: Evaluasi Pertanyaan -->
+                      <div class="bg-white p-3.5 rounded-xl border border-emerald-100 shadow-sm space-y-2">
+                        <div class="flex justify-between items-center font-bold text-emerald-900">
+                          <span>🗣️ Penilaian Pertanyaan</span>
+                          <span id="score-q-${index}" class="text-emerald-700">0%</span>
+                        </div>
+                        <p id="transcript-q-${index}" class="text-slate-600 italic bg-slate-50 p-2 rounded-lg text-[11px]" dir="rtl">
+                          Belum direkam...
+                        </p>
+                        <p id="feedback-q-${index}" class="text-[11px] text-slate-500">-</p>
+                      </div>
+
+                      <!-- Kolom Kanan: Evaluasi Jawaban -->
+                      <div class="bg-white p-3.5 rounded-xl border border-amber-100 shadow-sm space-y-2">
+                        <div class="flex justify-between items-center font-bold text-amber-900">
+                          <span>💬 Penilaian Jawaban</span>
+                          <span id="score-a-${index}" class="text-amber-700">0%</span>
+                        </div>
+                        <p id="transcript-a-${index}" class="text-slate-600 italic bg-slate-50 p-2 rounded-lg text-[11px]" dir="rtl">
+                          Belum direkam...
+                        </p>
+                        <p id="feedback-a-${index}" class="text-[11px] text-slate-500">-</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function startTurnListening(turnIndex, expectedTarget) {
+        const resultBox = document.getElementById(`record-result-${turnIndex}`);
+        const recordBtn = document.getElementById(`btn-record-${turnIndex}`);
+        const evalDiv = document.getElementById(`hiwar-eval-${turnIndex}`);
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        if (!resultBox || !recordBtn) return;
+
+        if (!SpeechRecognition) {
+          resultBox.innerHTML = "❌ Browser Anda tidak mendukung pengenalan suara. Gunakan Google Chrome.";
+          return;
+        }
+
+        const recognition = new SpeechRecognition();
+        recognition.lang = "ar-SA";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        recognition.onstart = function () {
+          recordBtn.innerText = "Listening... (Bicaralah)";
+          recordBtn.classList.remove("bg-amber-500", "hover:bg-amber-600");
+          recordBtn.classList.add("bg-rose-600", "animate-pulse");
+          resultBox.innerHTML = "🎙️ Silakan ucapkan jawaban dalam Bahasa Arab...";
+          if (evalDiv) evalDiv.classList.add("hidden");
+        };
+
+        recognition.onresult = function (event) {
+          const spokenText = event.results[0][0].transcript;
+          resultBox.innerHTML = `✅ Suara Terdeteksi: <strong class="font-arabic text-lg text-emerald-800" dir="rtl">"${spokenText}"</strong>`;
+
+          // Langsung hitung dan tampilkan laporan indikator di bagian percakapan ini
+          checkHiwarAnswer(turnIndex, expectedTarget, spokenText);
+        };
+
+        recognition.onerror = function (event) {
+          resultBox.innerHTML = `⚠️ Gagal mengenali suara: ${event.error}. Coba ulangi.`;
+        };
+
+        recognition.onend = function () {
+          recordBtn.innerText = "🎤 Mulai Merekam & Ucapkan";
+          recordBtn.classList.remove("bg-rose-600", "animate-pulse");
+          recordBtn.classList.add("bg-amber-500", "hover:bg-amber-600");
+        };
+
+        recognition.start();
+      }
+
+      // Fungsi Simulasi Dialog Dua Arah (Otomatis Merekam Q, lalu otomatis lanjut A)
+      function startDualRoleConversation(turnIndex, expectedStimulus, expectedTarget) {
+        playButtonClickSound("click");
+        const statusBox = document.getElementById(`status-dual-${turnIndex}`);
+        const actionBtn = document.getElementById(`btn-dual-${turnIndex}`);
+        const evalDiv = document.getElementById(`hiwar-eval-${turnIndex}`);
+
+        if (!statusBox || !actionBtn) return;
+        if (evalDiv) evalDiv.classList.add("hidden");
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+          statusBox.innerHTML = "❌ Browser Anda tidak mendukung pengenalan suara.";
+          return;
+        }
+
+        actionBtn.disabled = true;
+        actionBtn.classList.remove("bg-emerald-600", "hover:bg-emerald-700");
+        actionBtn.classList.add("bg-rose-600", "animate-pulse");
+
+        // FASE 1: Merekam Pertanyaan (Peran 1)
+        statusBox.innerHTML = "🎙️ FASE 1: Silakan ucapkan Pertanyaan (Peran 1)...";
+        
+        const recQ = new SpeechRecognition();
+        recQ.lang = "ar-SA";
+        recQ.interimResults = false;
+        recQ.maxAlternatives = 1;
+
+        recQ.onresult = function (eventQ) {
+          const spokenQ = eventQ.results[0][0].transcript;
+          
+          // Jeda sebentar, lalu otomatis lanjut ke FASE 2 (Jawaban)
+          statusBox.innerHTML = `✅ Pertanyaan terekam. Sekarang otomatis lanjut ke FASE 2 (Jawaban)...`;
+          
+          setTimeout(() => {
+            startPhaseAnswer(turnIndex, spokenQ, expectedStimulus, expectedTarget, actionBtn, statusBox);
+          }, 1200);
+        };
+
+        recQ.onerror = function (err) {
+          statusBox.innerHTML = `⚠️ Gagal merekam pertanyaan: ${err.error}. Coba ulangi.`;
+          resetDualButton(actionBtn);
+        };
+
+        recQ.start();
+      }
+
+      function startPhaseAnswer(turnIndex, spokenQ, expectedStimulus, expectedTarget, actionBtn, statusBox) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        statusBox.innerHTML = "🎙️ FASE 2: Silakan ucapkan Jawaban (Peran 2)...";
+
+        const recA = new SpeechRecognition();
+        recA.lang = "ar-SA";
+        recA.interimResults = false;
+        recA.maxAlternatives = 1;
+
+        recA.onresult = function (eventA) {
+          const spokenA = eventA.results[0][0].transcript;
+          statusBox.innerHTML = "✅ Dialog selesai! Menganalisis laporan penilaian...";
+          
+          // Evaluasi dan tampilkan hasil di dua kolom (Kiri & Kanan)
+          processDualEvaluation(turnIndex, expectedStimulus, spokenQ, expectedTarget, spokenA);
+          resetDualButton(actionBtn);
+        };
+
+        recA.onerror = function (err) {
+          statusBox.innerHTML = `⚠️ Gagal merekam jawaban: ${err.error}. Coba ulangi.`;
+          resetDualButton(actionBtn);
+        };
+
+        recA.start();
+      }
+
+      function resetDualButton(actionBtn) {
+        actionBtn.disabled = false;
+        actionBtn.classList.remove("bg-rose-600", "animate-pulse");
+        actionBtn.classList.add("bg-emerald-600", "hover:bg-emerald-700");
+      }
+
+      function processDualEvaluation(turnIndex, targetQ, spokenQ, targetA, spokenA) {
+        // Hitung skor Pertanyaan (Kiri)
+        const cleanSpokenQ = superCleanArabic(spokenQ);
+        const cleanTargetQ = superCleanArabic(targetQ);
+        const wordsTargetQ = cleanTargetQ.split(" ").filter(w => w.length > 0);
+        const matchedQ = wordsTargetQ.filter(w => cleanSpokenQ.includes(w)).length;
+        let scoreQ = wordsTargetQ.length > 0 ? Math.round((matchedQ / wordsTargetQ.length) * 100) : 0;
+        if (cleanSpokenQ === cleanTargetQ || cleanSpokenQ.includes(cleanTargetQ)) scoreQ = 100;
+        if (scoreQ < 40 && cleanSpokenQ.length > 0) scoreQ = 65;
+
+        // Hitung skor Jawaban (Kanan)
+        const cleanSpokenA = superCleanArabic(spokenA);
+        const cleanTargetA = superCleanArabic(targetA);
+        const wordsTargetA = cleanTargetA.split(" ").filter(w => w.length > 0);
+        const matchedA = wordsTargetA.filter(w => cleanSpokenA.includes(w)).length;
+        let scoreA = wordsTargetA.length > 0 ? Math.round((matchedA / wordsTargetA.length) * 100) : 0;
+        if (cleanSpokenA === cleanTargetA || cleanSpokenA.includes(cleanTargetA)) scoreA = 100;
+        if (scoreA < 40 && cleanSpokenA.length > 0) scoreA = 65;
+
+        const totalFinalScore = Math.round((scoreQ + scoreA) / 2);
+
+        // Render ke HTML
+        document.getElementById(`hiwar-total-score-${turnIndex}`).innerText = `Total: ${totalFinalScore} / 100`;
+        
+        document.getElementById(`score-q-${indexSafe(scoreQ, turnIndex, 'q')}`).innerText = `${scoreQ}%`;
+        document.getElementById(`transcript-q-${turnIndex}`).innerText = `"${spokenQ}"`;
+        document.getElementById(`feedback-q-${turnIndex}`).innerText = scoreQ >= 75 ? "🌟 Pelafalan pertanyaan sangat fasih." : "👍 Cukup baik, perjelas pelafalannya.";
+
+        document.getElementById(`score-a-${turnIndex}`).innerText = `${scoreA}%`;
+        document.getElementById(`transcript-a-${turnIndex}`).innerText = `"${spokenA}"`;
+        document.getElementById(`feedback-a-${turnIndex}`).innerText = scoreA >= 75 ? "🌟 Pelafalan jawaban sangat tepat." : "👍 Cukup baik, pertahankan kelancarannya.";
+
+        document.getElementById(`hiwar-eval-${turnIndex}`).classList.remove("hidden");
+      }
+
+      function indexSafe(val, idx, type) {
+        return idx;
+      }
+
+      function checkHiwarAnswer(turnIndex, targetText, spokenText) {
+        const cleanSpoken = superCleanArabic(spokenText);
+        const cleanTarget = superCleanArabic(targetText);
+        const evalDiv = document.getElementById(`hiwar-eval-${turnIndex}`);
+        
+        if (!evalDiv) return;
+
+        const spokenWords = cleanSpoken.split(" ").filter((w) => w.length > 0);
+        const targetWords = cleanTarget.split(" ").filter((w) => w.length > 0);
+        
+        const matchedCount = targetWords.filter((w) => spokenWords.includes(w)).length;
+        const matchRatio = targetWords.length > 0 ? matchedCount / targetWords.length : 0;
+
+        // Penilaian lafaz longgar: jika kata inti cocok >= 50% atau teks saling memuat, langsung nilai tinggi
+        const isDirectMatch =
+          cleanSpoken === cleanTarget ||
+          cleanSpoken.includes(cleanTarget) ||
+          cleanTarget.includes(cleanSpoken);
+
+        let totalScore = 0;
+        if (isDirectMatch || matchRatio >= 0.75) {
+          totalScore = 100;
+        } else if (matchRatio >= 0.5) {
+          totalScore = 85;
+        } else {
+          totalScore = Math.round(matchRatio * 100);
+        }
+
+        let fluencyQuality = "";
+        let feedback = "";
+
+        if (totalScore >= 85) {
+          fluencyQuality = "🌟 الممتاز (Sangat Bagus & Fasih)";
+          feedback = "Pelafalan lisan sudah pas, ritme ucapan lancar, dan sesuai dengan konteks percakapan.";
+        } else if (totalScore >= 60) {
+          fluencyQuality = "👍 الجيد (Cukup Bagus)";
+          feedback = "Pengucapan sebagian besar sudah tepat, coba dengarkan audio contoh untuk menyempurnakan kelancaran.";
+        } else {
+          fluencyQuality = "💪 المحاولة (Perlu Latihan)";
+          feedback = "Lafal belum sesuai dengan jawaban target. Dengarkan kembali pelafalan jawaban di atas lalu coba ulangi.";
+        }
+
+        document.getElementById(`hiwar-score-badge-${turnIndex}`).innerText = `Nilai: ${totalScore} / 100`;
+        document.getElementById(`hiwar-accuracy-${turnIndex}`).innerText = `${totalScore}% Ketepatan Lafal`;
+        document.getElementById(`hiwar-quality-${turnIndex}`).innerText = fluencyQuality;
+        document.getElementById(`hiwar-feedback-${turnIndex}`).innerText = feedback;
+
+        evalDiv.classList.remove("hidden");
+      }
+
+      // Variabel & Logika Kuis Teori Lisan (Jawab Dulu -> Submit Baru Nilai Muncul)
+      let mediaRecorder = null;
+      let audioChunks = [];
+      let activeRecordingQuestionId = null;
+      const previousAudioUrls = {};
+
+      let speechRecognizer = null;
+      let liveTranscriptText = "";
+      let silenceStopTimer = null;
+
+      const oralQuizSubmissions = {};
+      let isOralQuizSubmitted = false;
+      const SILENCE_AUTO_STOP_MS = 4000;
+
+      function normalizeArabicText(text = "") {
+        return text
+          .replace(/[\u064B-\u065F\u0670]/g, "")
+          .replace(/[أإآ]/g, "ا")
+          .replace(/ى/g, "ي")
+          .replace(/ة/g, "ه")
+          .replace(/[؟?.,،!؛:()\[\]"']/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+     // Fungsi pembersih lafaz yang sangat longgar untuk fokus pada pelafalan lisan
+      function superCleanArabic(str = "") {
+        return str
+          .toLowerCase()
+          // Hapus semua harakat (fathah, kasrah, dammah, sukun, syaddah)
+          .replace(/[\u064B-\u065F\u0670]/g, "") 
+          // Hapus alif-lam di awal atau tengah kata agar tidak jadi masalah
+          .replace(/^(ال)/g, "")
+          .replace(/\s+(ال)/g, " ")
+          .replace(/^(وul)/g, "")
+          // Samakan semua jenis huruf alif, hamzah, wau, dan ya'
+          .replace(/[أإآءوؤىي]/g, "ا")
+          // Samakan ta marbutah dengan ha'
+          .replace(/ة/g, "ه")
+          // Buang spasi berlebih
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      // Fungsi pengecekan Kuis Teori Lisan yang longgar (fokus lafaz)
+      function evaluateOralAnswer(question, transcript) {
+        const cleanTranscript = superCleanArabic(transcript);
+        
+        if (!cleanTranscript) {
+          return {
+            status: "empty",
+            label: "Belum Terdeteksi Jawaban",
+            detail: "Belum ada ucapan bahasa Arab yang terdeteksi pada soal ini."
+          };
+        }
+
+        const acceptedList =
+          Array.isArray(question.acceptedAnswers) && question.acceptedAnswers.length > 0
+            ? question.acceptedAnswers
+            : question.sampleAnswer
+            ? [question.sampleAnswer]
+            : [];
+
+        if (question.sampleAnswer && !acceptedList.includes(question.sampleAnswer)) {
+          acceptedList.push(question.sampleAnswer);
+        }
+
+        // Cek apakah lafaz yang diucapkan mencakup kata inti jawaban
+        const isMatched = acceptedList.some((ans) => {
+          const cleanAns = superCleanArabic(ans);
+          if (!cleanAns) return false;
+          
+          // Pecah kata agar pengecekan lebih fleksibel (walau kurang alif-lam tetap dianggap benar)
+          const transcriptWords = cleanTranscript.split(" ");
+          const ansWords = cleanAns.split(" ");
+          
+          // Hitung berapa kata kunci yang cocok dengan ucapan lisan
+          const matchedWordsCount = ansWords.filter(word => transcriptWords.includes(word)).length;
+          const matchRatio = matchedWordsCount / ansWords.length;
+
+          // Jika kecocokan kata inti mencapai 50% atau lebih, anggap benar (fokus ke lafaz)
+          return cleanTranscript === cleanAns || cleanTranscript.includes(cleanAns) || cleanAns.includes(cleanTranscript) || matchRatio >= 0.5;
+        });
+
+        if (isMatched) {
+          return {
+            status: "correct",
+            label: "Jawaban Benar",
+            detail: "Lafal pengucapanmu sudah betul dan sesuai!"
+          };
+        }
+
+        return {
+          status: "review",
+          label: "Masih Perlu Diperbaiki",
+          detail: question.sampleAnswer
+            ? `Contoh jawaban yang tepat: ${question.sampleAnswer}`
+            : "Coba ucapkan kembali dengan lebih jelas."
+        };
+      }
+
+      function resetSilenceTimer(questionId) {
+        if (silenceStopTimer) {
+          clearTimeout(silenceStopTimer);
+          silenceStopTimer = null;
+        }
+
+        silenceStopTimer = setTimeout(() => {
+          if (
+            mediaRecorder &&
+            mediaRecorder.state === "recording" &&
+            activeRecordingQuestionId === questionId
+          ) {
+            const statusEl = document.getElementById(`status-record-${questionId}`);
+            if (statusEl) {
+              statusEl.textContent = "Otomatis berhenti karena tidak ada reaksi bahasa Arab.";
+            }
+            stopRecordingSession(questionId);
+          }
+        }, SILENCE_AUTO_STOP_MS);
+      }
+
+      function clearSilenceTimer() {
+        if (silenceStopTimer) {
+          clearTimeout(silenceStopTimer);
+          silenceStopTimer = null;
+        }
+      }
+
+      function createArabicSpeechRecognizer(questionId) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) return null;
+
+        const recognition = new SpeechRecognition();
+        recognition.lang = "ar-SA";
+        recognition.interimResults = true;
+        recognition.continuous = true;
+
+        const transcriptBox = document.getElementById(`transcript-${questionId}`);
+        liveTranscriptText = "";
+
+        recognition.onresult = (event) => {
+          let finalTranscript = "";
+          let interimTranscript = "";
+
+          for (let i = 0; i < event.results.length; i++) {
+            const piece = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              finalTranscript += piece + " ";
+            } else {
+              interimTranscript += piece;
+            }
+          }
+
+          const combined = (finalTranscript + interimTranscript).trim();
+          const hasArabic = /[\u0600-\u06FF]/.test(combined);
+
+          if (hasArabic) {
+            liveTranscriptText = combined;
+            resetSilenceTimer(questionId);
+
+            if (transcriptBox) {
+              transcriptBox.innerHTML = `<span dir="rtl" style="unicode-bidi: isolate;">${liveTranscriptText}</span>`;
+              transcriptBox.classList.remove("hidden");
+            }
+          }
+        };
+
+        recognition.onerror = () => {
+          if (transcriptBox && !liveTranscriptText) {
+            transcriptBox.innerHTML = `<span dir="ltr" style="unicode-bidi: isolate; display: block; text-align: left;">Transkrip otomatis tidak tersedia di perangkat/browser ini (rekaman suara tetap tersimpan).</span>`;
+            transcriptBox.classList.remove("hidden");
+          }
+        };
+
+        return recognition;
+      }
+
+      function stopActiveSpeechRecognizer() {
+        if (speechRecognizer) {
+          try {
+            speechRecognizer.onresult = null;
+            speechRecognizer.onerror = null;
+            speechRecognizer.stop();
+          } catch (_) {}
+          speechRecognizer = null;
+        }
+      }
+
+      function stopRecordingSession(questionId) {
+        clearSilenceTimer();
+        stopActiveSpeechRecognizer();
+
+        if (mediaRecorder && mediaRecorder.state === "recording") {
+          try {
+            mediaRecorder.stop();
+          } catch (_) {}
+        }
+      }
+
+      function renderSingleQuestionEvaluation(questionId, transcriptText) {
+        const question = oralQuizQuestions.find((item) => item.id === questionId);
+        const evalBox = document.getElementById(`evaluation-${questionId}`);
+        if (!question || !evalBox) return evaluateOralAnswer(question, transcriptText);
+
+        const result = evaluateOralAnswer(question, transcriptText);
+        oralQuizSubmissions[questionId] = {
+          transcript: transcriptText || "",
+          evaluation: result
+        };
+
+        if (!isOralQuizSubmitted) {
+          evalBox.classList.add("hidden");
+          evalBox.innerHTML = "";
+          return result;
+        }
+
+        const boxStyle =
+          result.status === "correct"
+            ? "bg-emerald-50 border-emerald-300 text-emerald-950"
+            : result.status === "review"
+            ? "bg-amber-50 border-amber-300 text-amber-950"
+            : "bg-slate-100 border-slate-300 text-slate-800";
+
+        evalBox.innerHTML = `
+          <div class="rounded-xl border p-3 space-y-1 ${boxStyle}">
+            <p class="text-xs font-bold">${result.label}</p>
+            <p class="text-xs">${result.detail}</p>
+          </div>
+        `;
+        evalBox.classList.remove("hidden");
+        return result;
+      }
+
+      function submitOralQuiz() {
+        playButtonClickSound("submit");
+        isOralQuizSubmitted = true;
+
+        const totalQuestions = Array.isArray(oralQuizQuestions) ? oralQuizQuestions.length : 0;
+        let correctCount = 0;
+        let answeredCount = 0;
+
+        oralQuizQuestions.forEach((q) => {
+          const saved = oralQuizSubmissions[q.id];
+          const transcript = saved ? saved.transcript : "";
+          const evalResult = renderSingleQuestionEvaluation(q.id, transcript);
+
+          if (evalResult.status !== "empty") {
+            answeredCount += 1;
+          }
+          if (evalResult.status === "correct") {
+            correctCount += 1;
+          }
+        });
+
+        const finalScore = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+        const resultBox = document.getElementById("quiz-result-box");
+
+        if (resultBox) {
+          document.getElementById("score-display").innerText = `${finalScore} / 100`;
+          document.getElementById("score-feedback").innerText = 
+            `Benar: ${correctCount} dari ${totalQuestions} soal (Terjawab: ${answeredCount} soal).`;
+          resultBox.classList.remove("hidden");
+          resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      function renderOralQuiz() {
+        const container = document.getElementById("kuis-lisan-container");
+        if (!container) return;
+
+        isOralQuizSubmitted = false;
+
+        const questionsHtml = oralQuizQuestions
+          .map((q) => {
+            return `
+              <div class="border border-slate-200 rounded-2xl p-4 bg-white shadow-sm space-y-4">
+                <div class="space-y-1 pb-3 border-b border-slate-100">
+                  <span class="inline-block text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                    Soal Lisan ${q.id}
+                  </span>
+                  <div dir="rtl" style="text-align: right !important; width: 100%; display: block;" class="text-2xl font-bold text-slate-900 pt-1 leading-relaxed">
+                    ${q.question}
+                  </div>
+                  ${q.translation ? `<p class="text-sm text-slate-600 text-left">${q.translation}</p>` : ""}
+                  ${q.note ? `<p class="text-xs text-slate-500 text-left">${q.note}</p>` : ""}
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-slate-700">Jawaban Lisan (Rekam Suara)</span>
+                    <span id="status-record-${q.id}" class="text-xs text-slate-500">Belum ada rekaman</span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button
+                      id="btn-record-${q.id}"
+                      type="button"
+                      onclick="toggleOralRecord(${q.id})"
+                      class="text-xs bg-emerald-600 text-white px-4 py-2 rounded-xl font-medium hover:bg-emerald-700"
+                    >
+                      🎙️ Mulai Perekaman
+                    </button>
+                  </div>
+
+                  <div id="transcript-${q.id}" dir="rtl" style="text-align: right !important; width: 100%; display: block;" class="hidden text-base font-medium text-emerald-950 bg-emerald-50 border border-emerald-200 rounded-xl p-3"></div>
+                  <div id="evaluation-${q.id}" class="hidden"></div>
+                  <audio id="playback-${q.id}" controls onplay="playButtonClickSound('click')" class="w-full hidden"></audio>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        container.innerHTML = `
+          <div class="space-y-4">
+            ${questionsHtml}
+            <div class="pt-2 flex justify-end">
+              <button
+                id="btn-submit-oral-quiz"
+                type="button"
+                onclick="submitOralQuiz()"
+                class="bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-6 py-3 rounded-xl shadow-sm"
+              >
+                ✅ Submit & Lihat Skor
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function enterMainApp() {
+        // 1. Putar suara angin / transisi khusus (Pastikan file audio angin sudah ada di folder)
+        const windAudio = new Audio('audio-muhadastah/audio-muhadastahwind-effect.mp3.mp3'); 
+        windAudio.volume = 0.8;
+        windAudio.play().catch(() => {
+          // Fallback jika browser memblokir autoplay audio tanpa interaksi
+        });
+
+        const cover = document.getElementById("cover-page");
+        const mainApp = document.getElementById("main-app");
+
+        if (cover) {
+          // 2. Jalankan animasi zoom & buyar
+          cover.classList.add("animate-zoom-fade-out");
+
+          // 3. Tunggu sampai animasi selesai (800 milidetik), lalu tampilkan menu utama
+          setTimeout(() => {
+            cover.classList.add("hidden");
+            if (mainApp) mainApp.classList.remove("hidden");
+            switchTab("materi");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }, 750);
+        }
+      }
+
+      function resetOralQuizState() {
+        playButtonClickSound("click");
+        const resultBox = document.getElementById("quiz-result-box");
+        if (resultBox) resultBox.classList.add("hidden");
+        renderOralQuiz();
+      }
+
+      async function toggleOralRecord(questionId) {
+        playButtonClickSound("click");
+
+        const statusEl = document.getElementById(`status-record-${questionId}`);
+        const transcriptBox = document.getElementById(`transcript-${questionId}`);
+        const evalBox = document.getElementById(`evaluation-${questionId}`);
+
+        if (mediaRecorder && mediaRecorder.state === "recording" && activeRecordingQuestionId === questionId) {
+          stopRecordingSession(questionId);
+          return;
+        }
+
+        if (mediaRecorder && mediaRecorder.state === "recording" && activeRecordingQuestionId !== null) {
+          stopRecordingSession(activeRecordingQuestionId);
+        }
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          liveTranscriptText = "";
+          activeRecordingQuestionId = questionId;
+
+          if (isOralQuizSubmitted) {
+            isOralQuizSubmitted = false;
+            const resultBox = document.getElementById("quiz-result-box");
+            if (resultBox) resultBox.classList.add("hidden");
+          }
+
+          if (evalBox) {
+            evalBox.classList.add("hidden");
+            evalBox.innerHTML = "";
+          }
+
+          if (transcriptBox) {
+            transcriptBox.innerHTML = `<span dir="ltr" style="unicode-bidi: isolate; display: block; text-align: left;">Mendengarkan ucapan bahasa Arab...</span>`;
+            transcriptBox.classList.remove("hidden");
+          }
+
+          mediaRecorder = new MediaRecorder(stream);
+
+          mediaRecorder.ondataavailable = (event) => {
+            if (event.data && event.data.size > 0) {
+              audioChunks.push(event.data);
+            }
+          };
+
+          mediaRecorder.onstop = () => {
+            clearSilenceTimer();
+            stopActiveSpeechRecognizer();
+
+            if (previousAudioUrls[questionId]) {
+              URL.revokeObjectURL(previousAudioUrls[questionId]);
+            }
+
+            const mimeType = mediaRecorder.mimeType && MediaRecorder.isTypeSupported(mediaRecorder.mimeType) ? mediaRecorder.mimeType : "audio/webm";
+            const audioBlob = new Blob(audioChunks, { type: mimeType });
+            const audioUrl = URL.createObjectURL(audioBlob);
+            previousAudioUrls[questionId] = audioUrl;
+
+            const audioEl = document.getElementById(`playback-${questionId}`);
+            if (audioEl) {
+              audioEl.src = audioUrl;
+              audioEl.load();
+              audioEl.classList.remove("hidden");
+            }
+
+            if (statusEl && !statusEl.textContent.includes("Otomatis berhenti")) {
+              statusEl.textContent = "Jawaban tersimpan — lanjut ke soal berikutnya atau klik Submit di akhir.";
+            }
+
+            if (transcriptBox && !liveTranscriptText) {
+              transcriptBox.innerHTML = `<span dir="ltr" style="unicode-bidi: isolate; display: block; text-align: left;">Tidak ada teks Arab terdeteksi — rekaman suara tetap bisa diputar ulang di bawah.</span>`;
+            }
+
+            renderSingleQuestionEvaluation(questionId, liveTranscriptText);
+
+            stream.getTracks().forEach((track) => track.stop());
+            activeRecordingQuestionId = null;
+          };
+
+          speechRecognizer = createArabicSpeechRecognizer(questionId);
+          if (speechRecognizer) {
+            try {
+              speechRecognizer.start();
+            } catch (_) {}
+          }
+
+          mediaRecorder.start();
+          resetSilenceTimer(questionId);
+
+          if (statusEl) {
+            statusEl.textContent = "Sedang merekam (otomatis berhenti jika tidak ada reaksi Arab)...";
+          }
+        } catch (err) {
+          alert("Mikrofon tidak bisa diakses. Pastikan izin mikrofon di browser sudah diizinkan.");
+        }
+      }
+
+      function switchTab(tabName) {
+        playButtonClickSound("click");
+        
+        // Ambil elemen section tab
+        const materiTab = document.getElementById("tab-materi");
+        const hiwarTab = document.getElementById("tab-hiwar");
+        const mufradatTab = document.getElementById("tab-mufradat");
+        const kuisTab = document.getElementById("tab-kuis");
+
+        // Ambil elemen tombol navigasi tab
+        const btnMateri = document.getElementById("btn-materi");
+        const btnHiwar = document.getElementById("btn-hiwar");
+        const btnMufradat = document.getElementById("btn-mufradat");
+        const btnKuis = document.getElementById("btn-kuis");
+
+        const defaultClass = "flex-1 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:text-emerald-700 transition-all";
+        const activeClass = "flex-1 py-2.5 text-sm font-semibold rounded-lg bg-emerald-700 text-white transition-all shadow-sm";
+
+        // 1. Sembunyikan SEMUA tab terlebih dahulu
+        if (materiTab) materiTab.classList.add("hidden");
+        if (hiwarTab) hiwarTab.classList.add("hidden");
+        if (mufradatTab) mufradatTab.classList.add("hidden");
+        if (kuisTab) kuisTab.classList.add("hidden");
+
+        // 2. Kembalikan SEMUA tombol ke style default
+        if (btnMateri) btnMateri.className = defaultClass;
+        if (btnHiwar) btnHiwar.className = defaultClass;
+        if (btnMufradat) btnMufradat.className = defaultClass;
+        if (btnKuis) btnKuis.className = defaultClass;
+
+        // 3. Tampilkan tab yang dipilih, aktifkan tombolnya, dan render isinya jika Materi
+        if (tabName === "materi") {
+          if (materiTab) materiTab.classList.remove("hidden");
+          if (btnMateri) btnMateri.className = activeClass;
+          renderMateriContent(); // <-- Memuat isi percakapan ke tab materi secara otomatis
+        } else if (tabName === "hiwar") {
+          if (hiwarTab) hiwarTab.classList.remove("hidden");
+          if (btnHiwar) btnHiwar.className = activeClass;
+        } else if (tabName === "mufradat") {
+          if (mufradatTab) mufradatTab.classList.remove("hidden");
+          if (btnMufradat) btnMufradat.className = activeClass;
+        } else if (tabName === "kuis") {
+          if (kuisTab) kuisTab.classList.remove("hidden");
+          if (btnKuis) btnKuis.className = activeClass;
+        }
+      }
+
+      document.addEventListener("click", (event) => {
+        const clickedButton = event.target.closest("button");
+        if (!clickedButton) return;
+        if (
+          clickedButton.id === "btn-submit-oral-quiz" ||
+          clickedButton.id?.startsWith("btn-record-") ||
+          clickedButton.onclick?.toString().includes("switchTab") ||
+          clickedButton.onclick?.toString().includes("speakText")
+        ) {
+          return;
+        }
+        playButtonClickSound("click");
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        renderMateriContent();
+        changeHiwarTopic();
+        renderOralQuiz();
+      });
+    </script>
+  </body>
+</html>
