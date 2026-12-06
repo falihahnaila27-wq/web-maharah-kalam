@@ -47,10 +47,10 @@
 
   </head>
   <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
-    <!-- HALAMAN COVER (LANDING SCREEN) -->
+    <!-- HALAMAN COVER (MENUTUP SELURUH LAYAR & TIDAK BISA DI-SCROLL) -->
     <div
       id="cover-page"
-      class="min-h-screen bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white flex flex-col justify-between p-6 sm:p-10 relative overflow-hidden"
+      class="fixed inset-0 z-50 bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white flex flex-col justify-between p-6 sm:p-10 overflow-y-auto transition-all duration-700"
     >
       <!-- Ornamen Latar Belakang Halus -->
       <div class="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -94,12 +94,12 @@
           </div>
           <div class="bg-white/10 backdrop-blur-sm border border-white/15 p-3.5 rounded-2xl">
             <span class="text-lg">📚</span>
-            <h3 class="font-bold text-xs sm:text-sm mt-1">Mufradhat & Kuis</h3>
+            <h3 class="font-bold text-xs sm:text-sm mt-1"> & Kuis</h3>
             <p class="text-[11px] text-emerald-100/80 mt-0.5">Perkaya kosakata dan uji pemahaman secara lisan.</p>
           </div>
         </div>
 
-        <!-- Tombol Masuk Utama -->
+        <!-- Tombol Masuk Utama (Tanpa suara klik standar, langsung memicu angin & animasi) -->
         <div class="pt-4">
           <button
             type="button"
@@ -114,15 +114,14 @@
 
       <!-- Footer Identitas Penyusun -->
       <footer class="relative z-10 text-center text-xs text-emerald-200/80 border-t border-white/10 pt-4 max-w-5xl mx-auto w-full">
-        <p>Disusun oleh: <strong class="text-white">[Falihah Nailatu Syarafah, Ramelda Fitri, Alissa Sulistia]</strong> • Proyek Akhir Maharah Kalam</p>
+        <p>Disusun oleh: <strong class="text-white">Falihah Nailatu Syarafah, Ramelda Fitri, Alissa Sulistia</strong> • Proyek Akhir Maharah Kalam</p>
       </footer>
     </div>
 
-    <!-- KONTEN UTAMA APLIKASI (Tersembunyi saat awal dibuka) -->
-    <div id="main-app" class="hidden">
-      
-      <!-- (Seluruh kode header, navigasi tab Materi, Latihan, Mufradhat, Kuis milikmu ada di dalam sini) -->
 
+    <!-- KONTEN UTAMA APLIKASI (DIBAWAH COVER, AWALNYA TERSEMBUNYI) -->
+    <div id="main-app" class="hidden">
+     <!-- Di sinilah seluruh kode tab Materi, Latihan Muhadatsah, Mufradhat, dan Uji Pemahaman Lisan berada -->
     </div>
 
     <!-- Header / Navbar -->
@@ -251,165 +250,151 @@
       <!-- TAB 3: MUFRADAT (KOSAKATA) -->
       <section id="tab-mufradat" class="hidden space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div
-            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center"
-          >
-            <div>
-              <span class="text-xs text-emerald-600 font-semibold"
-                >Kata Benda</span
-              >
-              <p class="font-arabic text-3xl text-right my-2" dir="rtl">
-               أَهْلًا وَسَهْلًا 
-              </p>
-              <p class="text-sm font-medium">ahlan wa sahlan (selamat datang)</p>
-            </div>
-            <button
-              onclick="speakText('أَهْلًا وَسَهْلًا', 'audio mufradhat/mufradhat-1.mp3.mp3')"
-              class="bg-emerald-50 text-emerald-700 p-3 rounded-xl hover:bg-emerald-100 transition-colors"
-            >
-              🔊
-            </button>
-          </div>
           
-          <div
-            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center"
-          >
-            <div>
-              <span class="text-xs text-emerald-600 font-semibold"
-                >Kata Benda</span
-              >
-              <p class="font-arabic text-3xl text-right my-2" dir="rtl">
-                كِتَابٌ
-              </p>
-              <p class="text-sm font-medium">Kitabun (Buku)</p>
-            </div>
-            <button
-              onclick="speakText('كِتَابٌ', 'audio mufradhat/mufradhat-2.mp3.mp3')"
-              class="bg-emerald-50 text-emerald-700 p-3 rounded-xl hover:bg-emerald-100 transition-colors"
-            >
-              🔊
-            </button>
-          </div>
-          
-          <div
-            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center"
-          >
-            <div>
-              <span class="text-xs text-emerald-600 font-semibold"
-                >Kata Benda</span
-              >
-              <p class="font-arabic text-3xl text-right my-2" dir="rtl">
-                مَكْتَبٌ
-              </p>
-              <p class="text-sm font-medium">Maktabun (Meja)</p>
-            </div>
-            <button
-              onclick="speakText('مَكْتَبٌ', 'audio mufradhat/mufradhat-3.mp3.mp3')"
-              class="bg-emerald-50 text-emerald-700 p-3 rounded-xl hover:bg-emerald-100 transition-colors"
-            >
-              🔊
-            </button>
+          <!-- Kartu 1 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('أَهْلًا وَسَهْلًا', 'audio mufradhat/mufradhat-1.mp3.mp3')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">أَهْلًا وَسَهْلًا</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">ahlan wa sahlan</p><p class="text-xs text-slate-500">(selamat datang)</p></div>
           </div>
 
-          <div
-            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center"
-          >
-            <div>
-              <span class="text-xs text-emerald-600 font-semibold"
-                >Kata Benda</span
-              >
-              <p class="font-arabic text-3xl text-right my-2" dir="rtl">
-                سَبُّورَةٌ
-              </p>
-              <p class="text-sm font-medium">Sabburotun (Papan Tulis)</p>
-            </div>
-            <button
-              onclick="speakText('سَبُّورَةٌ', 'audio mufradhat/mufradhat-4.mp3.mp3')"
-              class="bg-emerald-50 text-emerald-700 p-3 rounded-xl hover:bg-emerald-100 transition-colors"
-            >
-              🔊
-            </button>
+          <!-- Kartu 2 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('كِتَابٌ', 'audio mufradhat/mufradhat-2.mp3.mp3')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">كِتَابٌ</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">Kitabun</p><p class="text-xs text-slate-500">(Buku)</p></div>
           </div>
 
-          <div
-            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center"
-          >
-            <div>
-              <span class="text-xs text-emerald-600 font-semibold"
-                >Kata Benda</span
-              >
-              <p class="font-arabic text-3xl text-right my-2" dir="rtl">
-                مَقْصَفٌ
-              </p>
-              <p class="text-sm font-medium">Maqshofun (Kantin)</p>
-            </div>
-            <button
-              onclick="speakText('مَقْصَفٌ', 'audio mufradhat/mufradhat-5.mp3.mp3')"
-              class="bg-emerald-50 text-emerald-700 p-3 rounded-xl hover:bg-emerald-100 transition-colors"
-            >
-              🔊
-            </button>
-          </div>
-            
-          <div
-            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center"
-          >
-            <div>
-              <span class="text-xs text-emerald-600 font-semibold"
-                >Kata Benda</span
-              >
-              <p class="font-arabic text-3xl text-right my-2" dir="rtl">
-                عَصِيْرٌ 
-              </p>
-              <p class="text-sm font-medium">'Ashirun (jus)</p>
-            </div>
-            <button
-              onclick="speakText('عَصِيْرٌ', 'audio mufradhat/mufradhat-6.mp3.mp3')"
-              class="bg-emerald-50 text-emerald-700 p-3 rounded-xl hover:bg-emerald-100 transition-colors"
-            >
-              🔊
-            </button>
+          <!-- Kartu 3 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('مَكْتَبٌ', 'audio mufradhat/mufradhat-3.mp3.mp3')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">مَكْتَبٌ</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">Maktabun</p><p class="text-xs text-slate-500">(Meja)</p></div>
           </div>
 
-          <div
-            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center"
-          >
-            <div>
-              <span class="text-xs text-emerald-600 font-semibold"
-                >Kata Benda</span
-              >
-              <p class="font-arabic text-3xl text-right my-2" dir="rtl">
-                جَوْعَان
-              </p>
-              <p class="text-sm font-medium">jau'an (lapar)</p>
-            </div>
-            <button
-              onclick="speakText('جَوْعَان', 'audio mufradhat/mufradhat-7.mp3.mpeg')"
-              class="bg-emerald-50 text-emerald-700 p-3 rounded-xl hover:bg-emerald-100 transition-colors"
-            >
-              🔊
-            </button>
+          <!-- Kartu 4 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('سَبُّورَةٌ', 'audio mufradhat/mufradhat-4.mp3.mp3')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">سَبُّورَةٌ</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">Sabburotun</p><p class="text-xs text-slate-500">(Papan Tulis)</p></div>
           </div>
 
-          <div
-            class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center"
-          >
-            <div>
-              <span class="text-xs text-emerald-600 font-semibold"
-                >Kata Benda</span
-              >
-              <p class="font-arabic text-3xl text-right my-2" dir="rtl">
-                هِوَايَةٌ
-              </p>
-              <p class="text-sm font-medium">hiwayatun (hobi)</p>
-            </div>
-            <button
-              onclick="speakText('هِوَايَةٌ', 'audio mufradhat/mufradhat-8.mp3.mpeg')"
-              class="bg-emerald-50 text-emerald-700 p-3 rounded-xl hover:bg-emerald-100 transition-colors"
-            >
-              🔊
-            </button>
+          <!-- Kartu 5 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('مَقْصَفٌ', 'audio mufradhat/mufradhat-5.mp3.mp3')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">مَقْصَفٌ</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">Maqshofun</p><p class="text-xs text-slate-500">(Kantin)</p></div>
           </div>
+
+          <!-- Kartu 6 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('عَصِيْرٌ', 'audio mufradhat/mufradhat-6.mp3.mp3')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">عَصِيْرٌ</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">'Ashirun</p><p class="text-xs text-slate-500">(Jus)</p></div>
+          </div>
+
+          <!-- Kartu 7 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('جَوْعَان', 'audio mufradhat/mufradhat-7.mp3.mpeg')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">جَوْعَان</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">Jau'an</p><p class="text-xs text-slate-500">(Lapar)</p></div>
+          </div>
+
+          <!-- Kartu 8 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('هِوَايَةٌ', 'audio mufradhat/mufradhat-8.mp3.mpeg')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">هِوَايَةٌ</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">Hiwayatun</p><p class="text-xs text-slate-500">(Hobi)</p></div>
+          </div>
+
+          <!-- Kartu 9 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('مِفْتَاحُ الْفَصْلِ', 'audio mufradhat/mufradhat-8.mp3.mpeg')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">مِفْتَاحُ الْفَصْلِ</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">Mifttahul Fashli</p><p class="text-xs text-slate-500">(Kunci Kelas)</p></div>
+          </div>
+
+          <!-- Kartu 10 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('جِهَازُ الْعَرْضِ', 'audio mufradhat/mufradhat-8.mp3.mpeg')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">جِهَازُ الْعَرْضِ</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">Jihazul 'Ardhi</p><p class="text-xs text-slate-500">(Infokus)</p></div>
+          </div>
+
+          <!-- Kartu 11 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('حَاسُوبٌ مَحْمُولٌ', 'audio mufradhat/mufradhat-8.mp3.mpeg')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">حَاسُوبٌ مَحْمُولٌ</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">Hāsūbun Maḥmūlun</p><p class="text-xs text-slate-500">(Laptop)</p></div>
+          </div>
+
+          <!-- Kartu 12 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('مَلَفُّ الْعَرْضِ', 'audio mufradhat/mufradhat-8.mp3.mpeg')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">مَلَفُّ الْعَرْضِ</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">Malafful-‘Arḍi</p><p class="text-xs text-slate-500">(File Presentasi)</p></div>
+          </div>
+
+          <!-- Kartu 13 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('قِسْمٌ', 'audio mufradhat/mufradhat-8.mp3.mpeg')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">قِسْمٌ</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">Qismun</p><p class="text-xs text-slate-500">(Prodi)</p></div>
+          </div>
+
+          <!-- Kartu 14 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('أَبْحَثُ عَنْ', 'audio mufradhat/mufradhat-8.mp3.mpeg')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">أَبْحَثُ عَنْ</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">Abḥatsu ‘An</p><p class="text-xs text-slate-500">(Saya sedang mencari...)</p></div>
+          </div>
+
+          <!-- Kartu 15 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('رَفٌّ', 'audio mufradhat/mufradhat-8.mp3.mpeg')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">رَفٌّ</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">Raffun</p><p class="text-xs text-slate-500">(Rak)</p></div>
+          </div>
+
+          <!-- Kartu 16 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('بِطَاقَةُ الْمَكْتَبَةِ', 'audio mufradhat/mufradhat-8.mp3.mpeg')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">بِطَاقَةُ الْمَكْتَبَةِ</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">Biṭāqatul-Maktabati</p><p class="text-xs text-slate-500">(Kartu Perpustakaan)</p></div>
+          </div>
+
+          <!-- Kartu 17 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('دَفْتَرِ الِاسْتِعَارَةِ', 'audio mufradhat/mufradhat-8.mp3.mpeg')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">دَفْتَرِ الِاسْتِعَارَةِ</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">Daftari Al-isti‘ārati</p><p class="text-xs text-slate-500">(Buku Catatan Peminjaman)</p></div>
+          </div>
+
+          <!-- Kartu 18 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between items-center text-center relative hover:shadow-md transition-shadow">
+            <button onclick="speakText('فِي الْمَوْعِدِ الْمُحَدَّدِ', 'audio mufradhat/mufradhat-8.mp3.mpeg')" class="absolute top-4 right-4 bg-emerald-50 text-emerald-700 p-2.5 rounded-xl hover:bg-emerald-100 transition-colors" title="Dengar Pengucapan">🔊</button>
+            <div class="w-full flex justify-start mb-2"><span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md">Kata Benda</span></div>
+            <div class="my-3"><p class="font-arabic text-3xl font-bold text-slate-900" dir="rtl">فِي الْمَوْعِدِ الْمُحَدَّدِ</p></div>
+            <div class="w-full border-t border-slate-100 pt-2.5 mt-2"><p class="text-sm font-semibold text-slate-700">Fil Mau'idi Al-muhaddadi</p><p class="text-xs text-slate-500">(Tepat Waktu)</p></div>
+          </div>
+
         </div>
       </section>
       
@@ -1682,25 +1667,26 @@
       }
 
       function enterMainApp() {
-        // 1. Putar suara angin / transisi khusus (Pastikan file audio angin sudah ada di folder)
+        // 1. Putar suara angin (whoosh)
         const windAudio = new Audio('audio-muhadastah/audio-muhadastahwind-effect.mp3.mp3'); 
         windAudio.volume = 0.8;
-        windAudio.play().catch(() => {
-          // Fallback jika browser memblokir autoplay audio tanpa interaksi
-        });
+        windAudio.play().catch(() => {});
 
         const cover = document.getElementById("cover-page");
         const mainApp = document.getElementById("main-app");
 
         if (cover) {
-          // 2. Jalankan animasi zoom & buyar
+          // 2. Pastikan tab Materi sudah siap di latar belakang SEBELUM cover menghilang
+          // (Agar saat cover buyar, tampilannya sudah pas di Materi, bukan di Muhadatsah)
+          if (mainApp) mainApp.classList.remove("hidden");
+          switchTab("materi");
+
+          // 3. Jalankan animasi buyar pada cover
           cover.classList.add("animate-zoom-fade-out");
 
-          // 3. Tunggu sampai animasi selesai (800 milidetik), lalu tampilkan menu utama
+          // 4. Setelah animasi selesai (750ms), baru hilangkan elemen cover sepenuhnya
           setTimeout(() => {
-            cover.classList.add("hidden");
-            if (mainApp) mainApp.classList.remove("hidden");
-            switchTab("materi");
+            cover.style.display = "none";
             window.scrollTo({ top: 0, behavior: "smooth" });
           }, 750);
         }
